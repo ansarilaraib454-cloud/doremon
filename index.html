@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rolex - Official Website | Timeless Luxury Watches</title>
+    <script>
+  // 0.  decide theme **before** first paint
+  if (localStorage.theme === 'light' ||
+     (!localStorage.theme && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+    document.documentElement.classList.add('light');
+  }
+</script>
+
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            color: #ffffff;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+        }
+
+        /* Video Background */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+        }
+
+        .video-background video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .video-background::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: padding 0.3s, background 0.3s;
+        }
+
+        nav.scrolled {
+            padding: 15px 80px;
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            margin-left: 20px;
+        }
+
+        .search-bar {
+            padding: 10px 40px 10px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #ffffff;
+            border-radius: 25px;
+            width: 200px;
+            transition: all 0.3s;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: #d4af37;
+            width: 250px;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #d4af37;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+            color: #ffffff;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 24px;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .cta-button {
+            padding: 18px 50px;
+            font-size: 18px;
+            background: #d4af37;
+            color: #000000;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 2px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            animation: fadeInUp 1.4s ease-out;
+        }
+
+        .cta-button:hover {
+            background: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator::before {
+            content: '↓';
+            font-size: 32px;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 80px 80px;
+            background: rgba(0, 0, 0, 0.9);
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .stat-item {
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #d4af37;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .stat-label {
+            font-size: 16px;
+            letter-spacing: 2px;
+            color: #e0e0e0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Featured Section */
+        .featured {
+            padding: 100px 80px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 2;
+        }
+
+        .featured h2 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .featured-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #e0e0e0;
+            margin-bottom: 60px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .watch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .watch-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s;
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .watch-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .watch-card:hover::before {
+            left: 100%;
+        }
+
+        .watch-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .watch-image {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
+            transition: transform 0.4s;
+        }
+
+        .watch-card:hover .watch-image {
+            transform: scale(1.08) rotate(2deg);
+        }
+
+        .watch-card h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .watch-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .watch-card .price {
+            font-size: 24px;
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .learn-more {
+            padding: 12px 30px;
+            background: transparent;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .learn-more::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: #d4af37;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+            z-index: -1;
+        }
+
+        .learn-more:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .learn-more:hover {
+            color: #000000;
+            border-color: #d4af37;
+        }
+
+        /* Shopping Page Styles */
+        .shopping-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .shopping-container {
+            max-width: 1200px;
+            margin: 100px auto 50px;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .close-shop {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 30px;
+            color: #d4af37;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .product-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .product-image {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .product-info h1 {
+            color: #d4af37;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .product-price {
+            font-size: 32px;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .product-description {
+            color: #e0e0e0;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .product-specs {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .product-specs h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #e0e0e0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .add-to-cart, .buy-now {
+            flex: 1;
+            padding: 20px;
+            border: none;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart {
+            background: transparent;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+        }
+
+        .add-to-cart:hover {
+            background: #d4af37;
+            color: #000000;
+        }
+
+        .buy-now {
+            background: #d4af37;
+            color: #000000;
+        }
+
+        .buy-now:hover {
+            background: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 80px;
+            background: rgba(0, 0, 0, 0.95);
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 48px;
+            color: #d4af37;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .about p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #e0e0e0;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 60px auto 0;
+        }
+
+        .feature-item {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: #d4af37;
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 22px;
+            color: #d4af37;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .feature-desc {
+            font-size: 15px;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            padding: 80px 80px;
+            background: rgba(212, 175, 55, 0.1);
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .newsletter h2 {
+            font-size: 42px;
+            color: #d4af37;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .newsletter p {
+            font-size: 18px;
+            color: #e0e0e0;
+            margin-bottom: 40px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #ffffff;
+            font-size: 16px;
+            letter-spacing: 1px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .newsletter-input:focus {
+            border-color: #d4af37;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .newsletter-btn {
+            padding: 15px 40px;
+            background: #d4af37;
+            color: #000000;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            background: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 80px 30px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.95);
+            color: #ffffff;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-size: 20px;
+            letter-spacing: 2px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+
+        .footer-section ul li a:hover {
+            color: #d4af37;
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-bottom p {
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+            font-size: 14px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: #d4af37;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ffffff;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 30px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav.scrolled {
+                padding: 15px 30px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .search-container {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .featured, .about, .newsletter {
+                padding: 60px 30px;
+            }
+
+            .featured h2, .about h2 {
+                font-size: 36px;
+            }
+
+            .stats {
+                padding: 60px 30px;
+            }
+
+            .footer-content {
+                text-align: center;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            footer {
+                padding: 40px 30px 20px;
+            }
+
+            /* Shopping page mobile fixes */
+            .shopping-container {
+                margin: 80px auto 30px;
+                padding: 20px;
+            }
+
+            .product-details {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .product-image {
+                max-width: 100%;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .close-shop {
+                top: 10px;
+                right: 20px;
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .featured h2, .about h2 {
+                font-size: 28px;
+            }
+
+            .watch-card h3 {
+                font-size: 24px;
+            }
+
+            .watch-card .price {
+                font-size: 20px;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .animate-slide-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .animate-slide-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+    <style>
+/* ---- delivery form theme ---- */
+#deliveryForm {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(212,175,55,.3);
+  border-radius: 6px;
+  padding: 18px;
+  backdrop-filter: blur(5px);
+}
+#deliveryForm h4 {
+  color: #d4af37;
+  margin: 0 0 12px 0;
+  letter-spacing: 1px;
+}
+#deliveryForm input {
+  width: 100%;
+  margin: 6px 0;
+  padding: 12px 14px;
+  background: rgba(0,0,0,.35);
+  border: 1px solid rgba(212,175,55,.4);
+  color: #fff;
+  border-radius: 4px;
+  font-family: inherit;
+  transition: border .3s;
+}
+#deliveryForm input:focus {
+  outline: none;
+  border-color: #d4af37;
+  background: rgba(0,0,0,.5);
+}
+#deliveryForm button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  background: #d4af37;
+  color: #000;
+  border: 0;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background .3s;
+}
+#deliveryForm button:hover {
+  background: #fff;
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND VIDEO  -->
+<video autoplay muted loop playsinline style="position:fixed; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2">
+  <source src="bg.mp4" type="video/mp4">
+</video>
+
+<!-- optional unlock (mobile fails only) -->
+<div id="unlock" style="display:none; position:fixed; inset:0; z-index:999; background:#000c; cursor:pointer" onclick="unlockVid()">
+  <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#d4af37;">Tap to play</span>
+</div>
+
+<script>
+const v=document.getElementById('bgM'), u=document.getElementById('unlock');
+function unlockVid(){v.play();u.style.display='none';}
+window.addEventListener('load',()=>v.play().catch(()=>u.style.display='block'));
+</script>
+<!-- rest of your page -->
+  <!-- Image Background -->
+    <div class="video-background">
+        <div style="position:absolute; inset:0; background:url(' https://wallpapercave.com/wp/icvgMMi.jpg') center/cover no-repeat;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo"> <span style="font-size:1.2em; vertical-align:-0.05em; margin-right:0.15em;">♛</span>ROLEX</div>
+        <ul class="nav-links">
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#watches">WATCHES</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#newsletter">NEWSLETTER</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+        <div class="search-container">
+            <input type="text" class="search-bar" placeholder="Search watches..." id="searchBar">
+            <span class="search-icon">🔍</span>
+        </div>
+    </nav>
+
+
+
+
+
+
+    <!-- CART ICON + COUNTER -->
+<div id="cartWidget" style="display:none; position:fixed; top:14px; right:30px; z-index:1001; cursor:pointer"  ></div>
+  <span style="font-size:26px">🛒</span>
+  <span id="cartBadge" style="background:#d4af37; color:#000; border-radius:50%; padding:2px 6px; font:11px/1 sans-serif; position:absolute; top:-4px; right:-8px">0</span>
+</div>
+
+<!-- MINI CART TRAY (slides from right) -->
+<div id="cartTray" style="position:fixed; inset:0 0 0 auto; width:min(90vw,380px); background:#111; border-left:1px solid #d4af37; transform:translateX(100%); transition:.4s; z-index:2000; overflow:auto; padding:20px">
+  <button onclick="closeTray()" style="float:right; background:none; border:0; color:#d4af37; font-size:24px">✕</button>
+  <h3 style="color:#d4af37; margin-bottom:15px">YOUR CART</h3>
+  <div id="cartList">
+  </div>
+
+  <div id="cartTray" ...>
+  <button onclick="closeTray()" ...>✕</button>
+  <h3 ...>YOUR CART</h3>
+
+  <div id="cartList"></div>
+
+  <!--  3️⃣  DELIVERY FORM GOES HERE  -->
+  <div id="deliveryForm" style="display:none; margin-top:20px">
+    <h4 style="color:#d4af37">Delivery Details</h4>
+    <input name="fullname" placeholder="Full Name" required ...>
+    <input name="address"  placeholder="Address"  required ...>
+    <input name="city"     placeholder="City"     required ...>
+    <input name="phone"    placeholder="Phone"    required ...>
+    <button type="button" onclick="placeOrderToast()" style="width:100%; margin-top:10px; padding:12px; background:#d4af37; color:#000; border:0; font-weight:bold; border-radius:4px; cursor:pointer">PLACE ORDER</button>
+  </div>
+
+ 
+</div>
+  <hr style="border-color:#d4af37; margin:20px 0">
+  <button class="buyTrigger" onclick="openDeliveryForm()" style="width:100%; padding:12px; background:#d4af37; color:#000; border:0; font-weight:bold; letter-spacing:1px">BUY NOW</button>
+</div>
+
+<!-- DELIVERY FORM (inside same tray) -->
+<div id="deliveryForm" style="display:none; margin-top:20px">
+  <h4 style="color:#d4af37">Delivery Details</h4>
+  <input name="fullname" placeholder="Full Name" required style="width:100%; margin:8px 0; padding:10px; background:#222; border:1px solid #555; color:#fff">
+  <input name="address" placeholder="Address" required style="width:100%; margin:8px 0; padding:10px; background:#222; border:1px solid #555; color:#fff">
+  <input name="city" placeholder="City" required style="width:100%; margin:8px 0; padding:10px; background:#222; border:1px solid #555; color:#fff">
+  <input name="phone" placeholder="Phone" required style="width:100%; margin:8px 0; padding:10px; background:#222; border:1px solid #555; color:#fff">
+  <button type="button" onclick="submitOrder()" style="width:100%; margin-top:10px; padding:12px; background:#fff; color:#000; border:0; font-weight:bold">PLACE ORDER</button>
+</div>
+
+
+
+
+
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>TIMELESS ELEGANCE</h1>
+        <p>Discover the Art of Precision</p>
+        <button class="cta-button" onclick="scrollToWatches()">EXPLORE COLLECTION</button>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-item">
+            <div class="stat-number">1905</div>
+            <div class="stat-label">FOUNDED</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">100+</div>
+            <div class="stat-label">YEARS OF EXCELLENCE</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">TIMELESS DESIGNS</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">1ST</div>
+            <div class="stat-label">IN LUXURY WATCHES</div>
+        </div>
+    </section>
+
+    <!-- Featured Watches -->
+    <section class="featured" id="watches">
+        <h2>FEATURED COLLECTION</h2>
+        <p class="featured-subtitle">Explore our iconic timepieces, crafted to perfection</p>
+        <div class="watch-grid" id="watchGrid">
+            <div class="watch-card" data-name="submariner">
+                <img src="https://cdn2.ethoswatches.com/rolex/pub/media/newtheme/desktop/rolex-submariner-m126613lb-0002_2008jva_cmyk-landscape.jpeg" alt="Rolex Submariner" class="watch-image">
+                <h3>SUBMARINER</h3>
+                <p>The ultimate diver's watch, combining robustness with timeless design and exceptional precision.</p>
+                <div class="price">$9,150</div>
+                <button class="learn-more" onclick="openShop('submariner')">LEARN MORE</button>
+            </div>
+            <div class="watch-card" data-name="datejust">
+                <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=600&h=400&fit=crop " alt="Rolex Datejust" class="watch-image">
+                <h3>DATEJUST</h3>
+                <p>An icon of elegance and functionality, featuring the legendary date display at 3 o'clock.</p>
+                <div class="price">$7,650</div>
+                <button class="learn-more" onclick="openShop('datejust')">LEARN MORE</button>
+            </div>
+            <div class="watch-card" data-name="daytona">
+                <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600&h=400&fit=crop " alt="Rolex Daytona" class="watch-image">
+                <h3>DAYTONA</h3>
+                <p>The legendary chronograph designed for racing drivers and champions of speed.</p>
+                <div class="price">$14,800</div>
+                <button class="learn-more" onclick="openShop('daytona')">LEARN MORE</button>
+            </div>
+            <div class="watch-card" data-name="gmt-master">
+                <img src="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=600&h=400&fit=crop" alt="Rolex GMT-Master II" class="watch-image">
+                <h3>GMT-MASTER II</h3>
+                <p>The ultimate traveler's watch with dual time zone functionality and iconic bezel design.</p>
+                <div class="price">$11,200</div>
+                <button class="learn-more" onclick="openShop('gmt-master')">LEARN MORE</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Page -->
+    <div class="shopping-page" id="shoppingPage">
+        <button class="close-shop" onclick="closeShop()">✕</button>
+        <div class="shopping-container">
+            <div class="product-details" id="productDetails">
+                <!-- Product details will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>THE ROLEX LEGACY</h2>
+        <p>Since 1905, Rolex has been at the forefront of horological innovation, creating timepieces that transcend generations. Each watch is a masterpiece of precision engineering, designed to withstand the test of time while maintaining unparalleled elegance.</p>
+        <p>Our commitment to excellence has made Rolex the world's most recognized luxury watch brand, worn by explorers, athletes, and visionaries who demand nothing but the best.</p>
+        
+        <div class="about-features">
+            <div class="feature-item">
+                <div class="feature-icon">⚙️</div>
+                <div class="feature-title">PRECISION</div>
+                <div class="feature-desc">Every Rolex movement is certified as a chronometer, ensuring unparalleled accuracy.</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💎</div>
+                <div class="feature-title">CRAFTSMANSHIP</div>
+                <div class="feature-desc">Meticulously handcrafted by master watchmakers using only the finest materials.</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🛡️</div>
+                <div class="feature-title">DURABILITY</div>
+                <div class="feature-desc">Built to last generations with waterproof cases and scratch-resistant sapphire crystals.</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">👑</div>
+                <div class="feature-title">PRESTIGE</div>
+                <div class="feature-desc">A symbol of success and excellence recognized worldwide for over a century.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter" id="newsletter">
+        <h2>STAY UPDATED</h2>
+        <p>Subscribe to receive exclusive updates on new collections and special editions</p>
+        <form class="newsletter-form" onsubmit="return false;">
+            <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+            <button type="submit" class="newsletter-btn">SUBSCRIBE</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>COLLECTIONS</h3>
+                <ul>
+                    <li><a href="#">Submariner</a></li>
+                    <li><a href="#">Datejust</a></li>
+                    <li><a href="#">Daytona</a></li>
+                    <li><a href="#">GMT-Master II</a></li>
+                    <li><a href="#">Day-Date</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>CUSTOMER SERVICE</h3>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Find a Retailer</a></li>
+                    <li><a href="#">Service Centers</a></li>
+                    <li><a href="#">Warranty</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>ABOUT ROLEX</h3>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Innovation</a></li>
+                    <li><a href="#">Certifications</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Partnerships</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>LEGAL</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Accessibility</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="social-links">
+            <!-- Facebook -->
+<a href="https://www.facebook.com/YOUR_PAGE" target="_blank" aria-label="Facebook">
+  <svg width="24" height="24" fill="#1877F2" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+</a>
+
+<!-- Instagram -->
+<a href="https://www.instagram.com/kno.xx@486" target="_blank" aria-label="Instagram">
+  <svg width="24" height="24" viewBox="0 0 24 24"><defs><radialGradient id="ig" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fdf497"/><stop offset="20%" stop-color="#fd5949"/><stop offset="90%" stop-color="#d6249f"/><stop offset="100%" stop-color="#285AEB"/></radialGradient></defs><path fill="url(#ig)" d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.266 3.883 1.027.874.504 1.59 1.27 2.096 2.146.76 1.25.964 2.517 1.027 3.883.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.266 2.633-1.027 3.883-.504.874-1.27 1.59-2.146 2.096-1.25.76-2.517.964-3.883 1.027-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.266-3.883-1.027-.874-.504-1.59-1.27-2.096-2.146-.76-1.25-.964-2.517-1.027-3.883-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.266-2.633 1.027-3.883.504-.874 1.27-1.59 2.146-2.096 1.25-.76 2.517-.964 3.883-1.027C8.416 2.175 8.796 2.163 12 2.163zm0 1.802C9.042 3.965 8.71 3.977 7.433 4.032 6.293 4.085 5.41 4.27 4.73 4.65c-.57.33-1.026.786-1.357 1.357-.38.68-.565 1.563-.618 2.703-.055 1.277-.067 1.61-.067 4.567s.012 3.29.067 4.567c.053 1.14.238 2.023.618 2.703.331.57.787 1.026 1.357 1.357.68.38 1.563.565 2.703.618 1.277.055 1.61.067 4.567.067s3.29-.012 4.567-.067c1.14-.053 2.023-.238 2.703-.618.57-.331 1.026-.787 1.357-1.357.38-.68.565-1.563.618-2.703.055-1.277.067-1.61.067-4.567s-.012-3.29-.067-4.567c-.053-1.14-.238-2.023-.618-2.703-.331-.57-.787-1.026-1.357-1.357-.68-.38-1.563-.565-2.703-.618-1.277-.055-1.61-.067-4.567-.067zM12 6.865a5.135 5.135 0 1 1 0 10.27 5.135 5.135 0 0 1 0-10.27zm0 8.468a3.333 3.333 0 1 0 0-6.666 3.333 3.333 0 0 0 0 6.666zm6.406-8.468a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z"/></svg>
+</a>
+
+<!-- Twitter -->
+<a href="https://twitter.com/YOUR_USERNAME" target="_blank" aria-label="Twitter">
+  <svg width="24" height="24" fill="#1DA1F2" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+</a>
+
+<!-- YouTube -->
+<a href="https://www.youtube.com/@YOUR_CHANNEL" target="_blank" aria-label="YouTube">
+  <svg width="24" height="24" fill="#FF0000" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+</a>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Rolex. All Rights Reserved to Laraib!!! | Swiss Made Excellence</p>
+        </div>
+    </footer>
+
+    <script>
+
+
+
+function placeOrderToast(){
+  // build the same gold-on-black toast
+  const t = document.createElement('div');
+  t.textContent = '✓  Your order has been placed!';
+  Object.assign(t.style, {
+    position:'fixed', top:'50%', left:'50%', transform:'translate(-50%,-50%)',
+    background:'rgba(0,0,0,.85)', border:'1px solid #d4af37', color:'#d4af37',
+    padding:'20px 40px', borderRadius:'6px', fontSize:'18px', fontWeight:'bold',
+    zIndex:'3000', backdropFilter:'blur(4px)', transition:'opacity .3s', opacity:'0'
+  });
+  document.body.appendChild(t);
+  setTimeout(()=>t.style.opacity='1', 10);        // fade in
+  setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(), 300); }, 2500); // fade out
+
+  // optional: clear cart & close tray
+  cart=[]; updateCartUI(); closeTray();
+}
+ 
+
+
+
+// Product data for shopping page
+        const products = {
+            submariner: {
+                name: "Rolex Submariner",
+                price: "$9,150",
+                image: "https://cdn2.ethoswatches.com/rolex/pub/media/newtheme/desktop/rolex-submariner-m126613lb-0002_2008jva_cmyk-landscape.jpeg",
+                description: "The ultimate diver's watch, combining robustness with timeless design and exceptional precision. Water resistant to 300 meters.",
+                specs: {
+                    "Case": "41mm Oystersteel",
+                    "Movement": "Automatic",
+                    "Water Resistance": "300 meters",
+                    "Crystal": "Sapphire",
+                    "Bezel": "Unidirectional rotating"
+                }
+            },
+            datejust: {
+                name: "Rolex Datejust",
+                price: "$7,650",
+                image: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=600&h=400&fit=crop ",
+                description: "An icon of elegance and functionality, featuring the legendary date display at 3 o'clock. Available in various sizes and materials.",
+                specs: {
+                    "Case": "36mm Oystersteel",
+                    "Movement": "Automatic",
+                    "Water Resistance": "100 meters",
+                    "Crystal": "Sapphire",
+                    "Bezel": "Fluted or smooth"
+                }
+            },
+            daytona: {
+                name: "Rolex Daytona",
+                price: "$14,800",
+                image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600&h=400&fit=crop ",
+                description: "The legendary chronograph designed for racing drivers and champions of speed. Features a tachymetric scale for measuring speed.",
+                specs: {
+                    "Case": "40mm Oystersteel",
+                    "Movement": "Automatic chronograph",
+                    "Water Resistance": "100 meters",
+                    "Crystal": "Sapphire",
+                    "Bezel": "Fixed with tachymetric scale"
+                }
+            },
+            'gmt-master': {
+                name: "Rolex GMT-Master II",
+                price: "$11,200",
+                image: "https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=600&h=400&fit=crop",
+                description: "The ultimate traveler's watch with dual time zone functionality and iconic bezel design. Perfect for globetrotters and pilots.",
+                specs: {
+                    "Case": "40mm Oystersteel",
+                    "Movement": "Automatic with GMT",
+                    "Water Resistance": "100 meters",
+                    "Crystal": "Sapphire",
+                    "Bezel": "Bidirectional rotating 24-hour"
+                }
+            }
+        };
+
+
+
+
+
+
+
+        function showDeliveryForm(id){
+  addToCart(id);          // 1.  put item in cart
+  closeShop();            // 2.  close product overlay
+  openTray();             // 3.  open cart tray
+  // 4.  immediately show delivery form inside tray
+  document.getElementById('deliveryForm').style.display='block';
+  document.querySelector('.buyTrigger').style.display='none';
+}
+
+
+
+
+
+
+        // Shopping page functions
+        function openShop(productId) {
+            const product = products[productId];
+            const productDetails = document.getElementById('productDetails');
+            
+            productDetails.innerHTML = `
+  
+  
+  
+  
+  
+  
+  
+           
+  
+  
+  
+  
+  
+  <div class="product-image-container animate-slide-left">
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                </div>
+                <div class="product-info animate-slide-right">
+                    <h1>${product.name}</h1>
+                    <div class="product-price">${product.price}</div>
+                    <p class="product-description">${product.description}</p>
+                    <div class="product-specs">
+                        <h3>Specifications</h3>
+                        ${Object.entries(product.specs).map(([key, value]) => `
+                            <div class="spec-item">
+                                <span>${key}:</span>
+                                <span>${value}</span>
+                            </div>
+                        `).join('')}
+        
+                    </div>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+                    <div class="button-group">
+  <button class="add-to-cart" onclick="addToCart('${productId}')">ADD TO CART</button>
+  <button class="buy-now" onclick="showDeliveryForm('${productId}')">BUY NOW</button>
+</div>
+            `;
+            
+            document.getElementById('shoppingPage').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeShop() {
+            document.getElementById('shoppingPage').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        let cart = []; // holds {id, name, price}
+
+function addToCart(productId) {
+  const p = products[productId];
+  cart.push({id:productId, name:p.name, price:p.price});
+  updateCartUI();
+  showToast(p.name + ' added to cart!');
+  closeShop(); // close product overlay
+}
+
+function buyNow(productId) {
+  addToCart(productId); // add first
+  openTray();           // open cart + form
+}
+
+function openShopBuyNow(id){
+  addToCart(id);   // 1.  add item
+  closeShop();     // 2.  close product overlay
+  openTray();      // 3.  open cart + form
+}
+function openTray(){
+  updateCartUI();
+  document.getElementById('cartTray').style.transform = 'translateX(0)';
+}
+
+// toast popup
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  Object.assign(t.style, {
+    position:'fixed', bottom:'20px', left:'50%', transform:'translateX(-50%)',
+    background:'#d4af37', color:'#000', padding:'12px 24px', borderRadius:'4px',
+    fontWeight:'bold', zIndex:'3000', transition:'.3s', opacity:'0'
+  });
+  document.body.appendChild(t);
+  setTimeout(()=>t.style.opacity='1', 10);
+  setTimeout(()=>{t.style.opacity='0'; setTimeout(()=>t.remove(), 300)}, 2000);
+}
+
+// cart tray logic
+function updateCartUI() {
+  const count = cart.length;
+  document.getElementById('cartBadge').textContent = count;
+  document.getElementById('cartWidget').style.display = count ? 'block' : 'none';
+
+  const list = document.getElementById('cartList');
+  list.innerHTML = cart.map((it,idx)=>`
+    <div style="display:flex; justify-content:space-between; align-items:center; margin:8px 0">
+      <div>
+        <div style="color:#fff; font-size:14px">${it.name}</div>
+        <div style="color:#d4af37">${it.price}</div>
+      </div>
+      <button onclick="removeItem(${idx})" style="background:none; border:0; color:#fff; font-size:18px">🗑️</button>
+    </div>`).join('');
+}
+
+function removeItem(index){ cart.splice(index,1); updateCartUI(); }
+function openTray(){
+  updateCartUI();
+  document.getElementById('cartTray').style.transform = 'translateX(0)';
+}
+function closeTray(){
+  document.getElementById('cartTray').style.transform = 'translateX(100%)';
+  document.getElementById('deliveryForm').style.display='none';
+}
+function openDeliveryForm(){
+  document.getElementById('deliveryForm').style.display='block';
+  document.querySelector('.buyTrigger').style.display='none';
+}
+function submitOrder(){
+  const fd = new FormData(document.querySelector('#deliveryForm'));
+  const info = Object.fromEntries(fd.entries());
+  if(!info.fullname||!info.address||!info.city||!info.phone) return alert('Please fill all fields');
+  alert('Order placed!\n\n'+JSON.stringify({items:cart, delivery:info},null,2));
+  cart=[]; updateCartUI(); closeTray();
+}
+
+        function scrollToWatches() {
+            document.getElementById('watches').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Search functionality
+        document.getElementById('searchBar').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const watchCards = document.querySelectorAll('.watch-card');
+            
+            watchCards.forEach(card => {
+                const watchName = card.getAttribute('data-name').toLowerCase();
+                const watchTitle = card.querySelector('h3').textContent.toLowerCase();
+                const watchDescription = card.querySelector('p').textContent.toLowerCase();
+                
+                if (watchName.includes(searchTerm) || watchTitle.includes(searchTerm) || watchDescription.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    card.classList.add('animate-slide-left');
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Button interactions
+        document.querySelectorAll('.cta-button, .learn-more').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+
+        // Newsletter form
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('.newsletter-input').value;
+            alert('Thank you for subscribing! We will send updates to: ' + email);
+            this.reset();
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.watch-card, .stat-item, .feature-item').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+
+        // Animated counter for stats
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start);
+                }
+            }, 16);
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = document.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const text = stat.textContent;
+                        if (text === '1905') {
+                            animateCounter(stat, 1905);
+                        } else if (text === '100+') {
+                            let count = 0;
+                            const timer = setInterval(() => {
+                                count++;
+                                stat.textContent = count + '+';
+                                if (count >= 100) clearInterval(timer);
+                            }, 20);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // Parallax effect for video background
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const video = document.querySelector('.video-background video');
+            if (video) {
+                video.style.transform = `translate(-50%, ${-50 + scrolled * 0.05}%)`;
+            }
+        });
+
+        // Hide scroll indicator when user scrolls
+        window.addEventListener('scroll', () => {
+            const scrollIndicator = document.querySelector('.scroll-indicator');
+            if (scrollIndicator && window.scrollY > 100) {
+                scrollIndicator.style.opacity = '0';
+            } else if (scrollIndicator) {
+                scrollIndicator.style.opacity = '1';
+            }
+        });
+
+        // Add to cart animation
+        function addToCartWithAnimation(productId) {
+            const product = products[productId];
+            const button = event.target;
+            
+            button.classList.add('animate-pulse');
+            button.textContent = 'ADDING...';
+            
+            setTimeout(() => {
+                button.classList.remove('animate-pulse');
+                button.textContent = 'ADDED!';
+                alert(`${product.name} has been added to your cart!`);
+                closeShop();
+            }, 1000);
+        }
+    </script>
+
+
+</body>
+</html>
